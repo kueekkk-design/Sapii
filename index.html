@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Syafiani ☁️</title>
+    <style>
+        :root {
+            --cinna-blue: #b9e2f5;
+            --cinna-pink: #fbcce3;
+            --dark-blue: #5baed4;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--cinna-blue);
+            background-image: radial-gradient(var(--white) 1px, transparent 1px);
+            background-size: 30px 30px;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* The Card Container */
+        .card {
+            background: var(--white);
+            width: 320px;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(91, 174, 212, 0.3);
+            text-align: center;
+            border: 6px solid var(--white);
+            outline: 4px solid var(--cinna-pink);
+            position: relative;
+            z-index: 10;
+            transition: transform 0.5s ease;
+        }
+
+        /* Cinnamoroll Mascot */
+        .cinna-container {
+            position: relative;
+            width: 120px;
+            height: 80px;
+            margin: 0 auto 30px;
+        }
+
+        .cinna-head {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+            border: 2px solid #eee;
+            z-index: 2;
+        }
+
+        .ear {
+            width: 80px;
+            height: 45px;
+            background: white;
+            position: absolute;
+            border-radius: 50%;
+            top: 15px;
+            border: 2px solid #eee;
+            z-index: 1;
+        }
+        .ear.l { left: -55px; transform: rotate(-25deg); }
+        .ear.r { right: -55px; transform: rotate(25deg); }
+
+        /* Blinking Animation */
+        .eye {
+            width: 9px;
+            height: 13px;
+            background: var(--dark-blue);
+            border-radius: 50%;
+            position: absolute;
+            top: 45%;
+            animation: blink 4s infinite;
+        }
+        .eye.l { left: 30%; }
+        .eye.r { right: 30%; }
+
+        @keyframes blink {
+            0%, 90%, 100% { height: 13px; top: 45%; }
+            95% { height: 2px; top: 52%; }
+        }
+
+        .blush {
+            width: 18px;
+            height: 10px;
+            background: #ffdae9;
+            border-radius: 50%;
+            position: absolute;
+            top: 60%;
+        }
+        .blush.l { left: 15%; }
+        .blush.r { right: 15%; }
+
+        /* Text & Lyrics */
+        h1 { color: var(--dark-blue); margin: 10px 0; font-size: 1.8rem; }
+        .name-tag { color: var(--cinna-pink); font-weight: bold; font-size: 1.5rem; display: block; margin-bottom: 10px; }
+        
+        #lyrics-container {
+            height: 50px;
+            overflow: hidden;
+            margin-top: 15px;
+            color: #778;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            background: var(--dark-blue);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(91, 174, 212, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn:hover { transform: scale(1.05); background: #4a9cc1; }
+
+        /* Confetti Particles */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            border-radius: 50%;
+            animation: fly 3s linear forwards;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+<audio id="birthdaySong" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card" id="mainCard">
+        <div class="cinna-container">
+            <div class="ear l"></div>
+            <div class="ear r"></div>
+            <div class="cinna-head">
+                <div class="eye l"></div>
+                <div class="eye r"></div>
+                <div class="blush l"></div>
+                <div class="blush r"></div>
+            </div>
+        </div>
+        
+        <h1>Happy Birthday</h1>
+        <span class="name-tag">Syafiani! ☁️</span>
+        
+        <div id="lyrics-container">
+            <p id="msg">Semua tentangmu patut dirayakan...</p>
+        </div>
+        
+        <button class="btn" id="startBtn" onclick="startCelebration()">Open My Surprise</button>
+    </div>
+
+    <script>
+        const lyrics = [
+            "Terima kasih, katanya...",
+            "Semua aku dirayakan.",
+            "Jangan menangis, ku dibuai...",
+            "Sampai tenang.",
+            "Hati ku seberat dunia,",
+            "Semua bentuknya kau rayakan. ✨"
+        ];
+
+        function startCelebration() {
+            const audio = document.getElementById('birthdaySong');
+            audio.play();
+
+            // Hide button after click
+            document.getElementById('startBtn').style.display = 'none';
+
+            // Start Lyric Animation
+            let i = 0;
+            const msgElement = document.getElementById('msg');
+            
+            setInterval(() => {
+                msgElement.style.opacity = 0;
+                setTimeout(() => {
+                    msgElement.innerText = lyrics[i];
+                    msgElement.style.opacity = 1;
+                    i = (i + 1) % lyrics.length;
+                }, 500);
+            }, 3000);
+
+            // Confetti Rain
+            setInterval(() => {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                const size = Math.random() * 10 + 5 + 'px';
+                sparkle.style.width = size;
+                sparkle.style.height = size;
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.top = '100vh';
+                sparkle.style.background = ['#b9e2f5', '#fbcce3', '#ffffff'][Math.floor(Math.random()*3)];
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 3000);
+            }, 100);
+        }
+    </script>
+</body>
+</html>
